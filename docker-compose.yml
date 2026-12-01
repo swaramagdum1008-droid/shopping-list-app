@@ -1,0 +1,36 @@
+# Starts everything the app needs besides Java and Node:
+#   - MySQL  (the database)  on port 3307
+#   - Mailpit (a fake inbox for the email feature)  SMTP on 1025, web page on 8025
+#
+# Start:  docker compose up -d --wait
+# Stop:   docker compose down          (your data is kept)
+# Reset:  docker compose down -v       (deletes the database data too)
+
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: shopping-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: shopping_list
+      MYSQL_USER: shopping_user
+      MYSQL_PASSWORD: shopping_pass
+    ports:
+      - "127.0.0.1:3307:3306"   # 3307 on your computer, so it does not clash with a MySQL you already have
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  mailpit:
+    image: axllent/mailpit
+    container_name: shopping-mailpit
+    ports:
+      - "127.0.0.1:1025:1025"  # the app sends email here
+      - "127.0.0.1:8025:8025"  # open http://localhost:8025 to read the emails
+
+volumes:
+  mysql-data:
