@@ -106,15 +106,15 @@ The tests use a small temporary database in memory. Docker is not needed for the
 
 1. With Normal flow :
 
-![img.png](img.png)
+![Shopping List](screenshots/img.png)
 
 2. With Overbudget and mail sent :
 
-![img_3.png](img_3.png)
+![Budget Warning](screenshots/img_3.png)
 
 3. Mailpit inbox:
 
-![img_4.png](img_4.png)
+![Mailpit Inbox](screenshots/img_4.png)
 
 
 ## If something goes wrong
